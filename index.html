@@ -1,0 +1,89 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Weather • Simple & Fast</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+ <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">⛅</div>
+        <h1>WeatherNow</h1>
+      </div>
+      <div class="searchbar">
+        <input id="q" class="input" placeholder="City or place (e.g., Indore, Bhopal)"/>
+        <button id="search" class="btn">Search</button>
+        <button id="geo" class="btn secondary" title="Use my location">📍</button>
+      </div>
+      <div class="unit-toggle">
+        <span class="unit-label">°C</span>
+        <div id="switch" class="switch" role="switch" aria-label="Toggle °C/°F" data-unit="c"><div class="knob"></div></div>
+        <span class="unit-label">°F</span>
+      </div>
+    </header>
+
+    <div class="grid">
+      <!-- Left: Current + Day details -->
+      <section class="card">
+        <div class="nav">
+          <button id="prev" class="btn secondary" title="Previous day">◀</button>
+          <div class="title" id="where">—</div>
+          <button id="next" class="btn secondary" title="Next day">▶</button>
+        </div>
+
+        <div class="current">
+          <div class="ico" id="current-ico">☁</div>
+          <div>
+            <div class="big-temp" id="current-temp">—</div>
+            <div class="desc" id="current-desc">—</div>
+            <div class="meta">
+              <div class="pill" id="current-wind">Wind —</div>
+              <div class="pill" id="current-hum">Humidity —</div>
+              <div class="pill" id="current-precip">Precip —</div>
+              <div class="pill" id="sun">Sunrise — / Sunset —</div>
+            </div>
+          </div>
+        </div>
+
+        <hr style="border:0;border-top:1px solid rgba(255,255,255,0.12);margin:16px 0"/>
+
+        <div class="day-view">
+          <div class="big-day">
+            <div class="ico" id="day-ico">☁</div>
+            <div>
+              <div class="date" id="day-date">—</div>
+              <div class="range" id="day-range">—</div>
+              <div class="range" id="day-extra">—</div>
+            </div>
+          </div>
+          <div>
+            <div class="row"><span class="pill" id="day-wind">Wind —</span><span class="pill" id="day-precip">Precip —</span></div>
+            <div style="margin-top:8px" class="row"><span class="pill" id="day-apparent">Feels like —</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: 15-day scroll -->
+      <aside class="card">
+        <div class="nav">
+          <div class="title">Day-by-day (incl. Yesterday)</div>
+          <span class="loader" id="loader">Loading…</span>
+        </div>
+        <div id="days" class="scroller"></div>
+      </aside>
+    </div>
+
+    <div class="footer">
+      Data: <a class="link" href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open‑Meteo</a> (no API key). Updates auto every 10 minutes.
+    </div>
+  </div>
+  <script src="script.js"></script> 
+
+</body>
+</html>
